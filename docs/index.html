@@ -31,41 +31,42 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system
 button,input{font:inherit;color:inherit}
 a{color:var(--accent)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
-header{padding:28px 0 12px}
+header{padding:28px 0 12px;text-align:center}
 h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
-.lede{color:var(--muted);margin:0;max-width:62ch}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0 16px;border-bottom:1px solid var(--line)}
+.lede{color:var(--muted);margin:0 auto;max-width:62ch}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:12px 0 16px;border-bottom:1px solid var(--line)}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn:focus-visible,.opt:focus-visible,input:focus-visible,.sp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .switch{display:flex;align-items:center;gap:8px;color:var(--muted);cursor:pointer;user-select:none}
 .switch input{width:18px;height:18px;accent-color:var(--accent)}
-.answered{margin-left:auto;color:var(--muted);font-size:.9rem}
+.answered{color:var(--muted);font-size:.9rem}
 main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:20px 0 48px;align-items:start}
 @media (max-width:860px){main{grid-template-columns:1fr}.results{position:static!important;order:-1}}
-.group h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+.group h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px;text-align:center}
 .group:first-child h2{margin-top:0}
-.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);transition:border-color .2s}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);transition:border-color .2s;text-align:center}
 .q.done{border-color:var(--accent)}
 .q.flash{animation:flash 1.4s ease}
 @keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--accent-soft)}100%{box-shadow:var(--shadow)}}
-.qhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.qhead{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap}
 .qtext{font-weight:600;margin:0}
 .tag{font-size:.72rem;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--muted);white-space:nowrap}
 .tag.expert{color:var(--warn)}
 .clear{border:0;background:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0;text-decoration:underline}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.opt{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;line-height:1.3}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.opt{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:center;line-height:1.3}
 .opt small{color:var(--muted);margin-left:6px;font-size:.75rem}
 .opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .opt[aria-pressed="true"] small{color:inherit;opacity:.8}
 .opt.dim{opacity:.45}
-.num{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.num input{width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.num{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.num input{width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center}
 .hint{color:var(--muted);font-size:.85rem}
-.results{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto}
+.results{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto;text-align:center}
 .results h2{font-size:1rem;margin:0 0 2px}
+.model-info{color:var(--muted);font-size:.82rem;margin:0 0 8px}
 .status{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .status b{color:var(--ink)}
 ol.list{list-style:none;margin:0;padding:0}
@@ -87,7 +88,7 @@ ol.list{list-style:none;margin:0;padding:0}
 .empty{color:var(--muted);font-size:.9rem}
 .suggest{background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.9rem}
 .suggest button{margin-top:6px}
-footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);font-size:.85rem;text-align:center}
 .loading{padding:40px 0;color:var(--muted)}
 </style>
 </head>
@@ -95,8 +96,8 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
 <div class="wrap">
   <header>
     <h1>Spider identification key</h1>
-    <p class="lede">Answer any questions you can, in any order. Skip what you can't see. Matching species move to the top as you go.
-      The key covers <span id="nsp">45</span> species. Questions about the epigyne apply to adult females.</p>
+    <p class="lede">Use the in-browser ML models or the morphological key in any order. Skip what you can't see — species update live.
+      Covers <span id="nsp">45</span> species; epigyne questions apply to adult females.</p>
   </header>
 
   <div class="toolbar">
@@ -119,6 +120,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
     <section id="questions" aria-label="Questions"><p class="loading">Loading key…</p></section>
     <aside class="results" aria-label="Matching species">
       <h2>Best matches</h2>
+      <p class="model-info" id="modelInfo"></p>
       <p class="status" id="status" aria-live="polite"></p>
       <div id="suggest"></div>
       <ol class="list" id="list"></ol>
@@ -128,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
 
   <footer>
     <span id="credit"></span>. Data licensed CC BY 4.0.
-    Source and data: <a href="https://github.com/Angsumi/spider-morphology-ml">github.com/Angsumi/spider-morphology-ml</a>.
+    Source and data: <a href="https://github.com/Mimangsha123/spider-morphology-ml">github.com/Mimangsha123/spider-morphology-ml</a>.
     This is an identification aid for the species in this dataset. Confirm with a Taxonomist.
   </footer>
 </div>
@@ -337,6 +339,9 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
     const nAns = Object.keys(answers).length;
     const clean = ranked.filter(r => r.bad === 0 && r.n > 0).length;
     const activeML = modelId !== "key" && M && M.models[modelId] ? M.models[modelId] : null;
+    $("#modelInfo").textContent = activeML
+      ? `${activeML.name} · ${(activeML.cv_acc * 100).toFixed(1)}% CV · Runs locally in browser`
+      : `Morphological Key · Exact character & range matching`;
     $("#answered").textContent = nAns ? `${nAns} answered` : "";
     if (!nAns){
       $("#status").innerHTML = activeML
@@ -344,7 +349,8 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
         : `No answers yet. All <b>${K.species.length}</b> species are possible.`;
     } else if (activeML){
       const top1 = ranked[0];
-      $("#status").innerHTML = `<b>${esc(top1.sp)}</b> (${(top1.prob * 100).toFixed(1)}%) via ${esc(activeML.name)}.`;
+      const hint = nAns < 5 ? ` Answer 5+ questions for more reliable ML confidence.` : "";
+      $("#status").innerHTML = `<b>${esc(top1.sp)}</b> (${(top1.prob * 100).toFixed(1)}% · ${fmt(top1.s)}/${top1.n} match).${hint}`;
     } else {
       $("#status").innerHTML = clean === 1
         ? `<b>1 species</b> fits every answer.`
@@ -373,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
           return `<li>${mark}<span>${esc(q.text)}<br><span class="hint">This species: ${esc(stateText(q, r.sp))}</span></span></li>`;
         }).join("")}</ul></div>` : `<div class="detail hint">Answer a question to compare.</div>`;
       }
-      const score = isML ? `${(r.prob * 100).toFixed(1)}%` : (r.n ? `${fmt(r.s)}/${r.n} match` : "");
+      const score = isML ? `${(r.prob * 100).toFixed(1)}% · ${fmt(r.s)}/${r.n}` : (r.n ? `${fmt(r.s)}/${r.n} match` : "");
       return `<li><button type="button" class="sp${open ? " open" : ""}" data-sp="${esc(r.sp)}" aria-expanded="${open}">
         <div class="sprow"><span class="spname">${esc(r.sp)}</span><span class="spscore">${score}</span></div>
         ${nAns ? `<div class="bar${!isML && r.bad ? " low" : ""}"><i style="width:${pct}%"></i></div>` : ""}
