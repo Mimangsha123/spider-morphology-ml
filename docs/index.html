@@ -90,6 +90,37 @@ ol.list{list-style:none;margin:0;padding:0}
 .suggest button{margin-top:6px}
 footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);font-size:.85rem;text-align:center}
 .loading{padding:40px 0;color:var(--muted)}
+/* Picture guides */
+.gbtn{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 12px 3px 3px;cursor:pointer;font-size:.85rem;color:var(--muted);line-height:1.2}
+.gbtn:hover{border-color:var(--accent);color:var(--ink)}
+.gbtn:focus-visible,.gimg:focus-visible,.vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gbtn .thumb{width:46px;height:32px;border-radius:999px;object-fit:cover;background:var(--chip);display:block}
+.gbtn .chev{width:10px;height:10px;transition:transform .2s}
+.gbtn[aria-expanded="true"]{color:var(--ink)}
+.gbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.guide{margin:10px 0 0}
+.gimg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+.gimg img{display:block;width:100%;height:auto}
+.gimg .zoomhint{position:absolute;right:8px;bottom:8px;background:rgba(20,22,20,.72);color:#fff;border-radius:999px;padding:3px 10px;font-size:.75rem;display:flex;gap:6px;align-items:center;pointer-events:none}
+.guide.tall .gimg{max-height:520px;overflow:hidden}
+.guide.tall .gimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.guide.tall .zoomhint{z-index:1}
+html.noscroll{overflow:hidden}
+#viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(12,14,12,.96);color:#f2f3ef}
+#viewer::backdrop{background:rgba(0,0,0,.6)}
+#viewer[open]{display:flex;flex-direction:column}
+.vbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.vtitle{flex:1;min-width:0;margin:0;font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcount{color:#a9aea4;font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vbtn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;min-width:36px;height:36px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.85rem}
+.vbtn:hover{background:rgba(255,255,255,.14)}
+.vbtn:disabled{opacity:.35;cursor:default}
+.vstage{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-in;overscroll-behavior:contain}
+.vstage img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:6px;display:block}
+.vstage.zoomed{display:block;cursor:zoom-out;padding:0}
+.vstage.zoomed img{max-width:none;max-height:none;border-radius:0}
+.vfoot{padding:6px 12px 10px;text-align:center;color:#a9aea4;font-size:.78rem}
+@media (max-width:600px){.vlabel{display:none}}
 </style>
 </head>
 <body>
@@ -104,6 +135,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
     <button class="btn primary" id="suggestBtn" type="button">Suggest a question</button>
     <button class="btn" id="resetBtn" type="button">Start over</button>
     <label class="switch"><input type="checkbox" id="expert"> Show expert questions (microscope)</label>
+    <label class="switch" id="guidesSwitch" hidden><input type="checkbox" id="guidesAll"> Show all picture guides</label>
     <span class="answered" id="answered" aria-live="polite"></span>
   </div>
 
@@ -125,6 +157,18 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
   </footer>
 </div>
 
+<dialog id="viewer" aria-labelledby="vtitle">
+  <div class="vbar">
+    <p class="vtitle" id="vtitle"></p>
+    <span class="vcount" id="vcount"></span>
+    <button class="vbtn" type="button" id="vprev" aria-label="Previous picture guide">&#8249;<span class="vlabel">Prev</span></button>
+    <button class="vbtn" type="button" id="vnext" aria-label="Next picture guide"><span class="vlabel">Next</span>&#8250;</button>
+    <button class="vbtn" type="button" id="vclose" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="vstage" id="vstage"><img id="vimg" alt=""></div>
+  <div class="vfoot" id="vfoot">Click or tap the picture to zoom · arrow keys move between questions · Esc closes</div>
+</dialog>
+
 <script>
 (() => {
   "use strict";
@@ -132,15 +176,17 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
   const TOL = 0.15;              // numeric answers within 15% outside a species' range count as half a match
   const STORE = "spider-key-v1";
   let K, M = null, answers = {}, skipped = {}, openSp = null, showAll = false, showExpert = false;
+  let G = {}, guideOpen = {}, guidesAll = false, viewerId = null;   // picture guides: id -> [w, h]
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = v => (Math.round(v * 100) / 100).toString();
 
-  function save(){ try{ localStorage.setItem(STORE, JSON.stringify({answers, skipped, showExpert})); }catch(e){} }
+  function save(){ try{ localStorage.setItem(STORE, JSON.stringify({answers, skipped, showExpert, guideOpen, guidesAll})); }catch(e){} }
   function load(){
     try{
       const s = JSON.parse(localStorage.getItem(STORE) || "{}");
       answers = s.answers || {}; skipped = s.skipped || {}; showExpert = !!s.showExpert;
+      guideOpen = s.guideOpen || {}; guidesAll = !!s.guidesAll;
     }
     catch(e){ answers = {}; skipped = {}; }
   }
@@ -260,7 +306,27 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
       body = `<div class="num"><input type="number" inputmode="decimal" step="${step}" min="0" data-num="${q.id}" aria-label="${esc(q.text)}" value="${done ? a : ""}" placeholder="${q.unit || "value"}">
         ${q.unit ? `<span class="hint">${esc(q.unit)}</span>` : ""}${skipBtn}</div>`;
     }
-    return `<div class="q${done ? " done" : ""}" id="q${q.id}"><div class="qhead"><p class="qtext">${esc(q.text)}</p><span>${tag} ${clear}</span></div>${body}</div>`;
+    return `<div class="q${done ? " done" : ""}" id="q${q.id}"><div class="qhead"><p class="qtext">${esc(q.text)}</p><span>${tag} ${clear}</span></div>${guideHtml(q)}${body}</div>`;
+  }
+
+  const guideSrc = (id, small) => `guide/q${id}${small ? "-sm" : ""}.webp`;
+  const isGuideOpen = id => guideOpen[id] !== undefined ? guideOpen[id] : guidesAll;
+
+  function guideHtml(q){
+    const g = G[q.id];
+    if (!g) return "";
+    const open = isGuideOpen(q.id);
+    const btn = `<button type="button" class="gbtn" data-guide="${q.id}" aria-expanded="${open}" aria-controls="g${q.id}">
+      <img class="thumb" src="${guideSrc(q.id, true)}" alt="" loading="lazy" decoding="async">
+      <span>${open ? "Hide picture guide" : "Picture guide"}</span>
+      <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
+    if (!open) return `<div>${btn}</div>`;
+    const tall = g[1] > g[0] * 1.25 ? " tall" : "";
+    return `<div>${btn}</div><figure class="guide${tall}" id="g${q.id}" style="margin-left:0;margin-right:0">
+      <button type="button" class="gimg" data-zoom="${q.id}" aria-label="Enlarge picture guide: ${esc(q.text)}">
+        <img src="${guideSrc(q.id, true)}" alt="Picture guide: ${esc(q.text)}" width="${g[0]}" height="${g[1]}" loading="lazy" decoding="async">
+        <span class="zoomhint"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7.8 7.8L11 11" stroke="currentColor" stroke-width="1.4"/></svg>${tall ? "See the whole picture" : "Enlarge"}</span>
+      </button></figure>`;
   }
 
   function stateText(q, sp){
@@ -355,6 +421,13 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
       openSp = openSp === t.dataset.sp ? null : t.dataset.sp; renderResults();
     } else if (t.dataset.goto){
       gotoQ(+t.dataset.goto);
+    } else if (t.dataset.guide){
+      const id = +t.dataset.guide;
+      guideOpen[id] = !isGuideOpen(id);
+      const y = window.scrollY; renderQuestions(); save(); window.scrollTo(0, y);
+      const b = document.querySelector(`[data-guide="${id}"]`); if (b) b.focus({preventScroll: true});
+    } else if (t.dataset.zoom){
+      openViewer(+t.dataset.zoom);
     }
   });
   document.addEventListener("change", e => {
@@ -366,6 +439,61 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
     }
   });
   $("#expert").addEventListener("change", e => { showExpert = e.target.checked; refresh(); });
+  $("#guidesAll").addEventListener("change", e => { guidesAll = e.target.checked; guideOpen = {}; refresh(); });
+
+  // Full-screen viewer for the picture guides.
+  const viewer = $("#viewer"), stage = $("#vstage"), vimg = $("#vimg");
+  const guideIds = () => K.questions.filter(q => G[q.id] && (showExpert || q.level !== "Expert" || q.id === viewerId)).map(q => q.id);
+  function showInViewer(id){
+    const q = K.questions.find(x => x.id === id), g = G[id];
+    if (!q || !g) return;
+    viewerId = id;
+    stage.classList.remove("zoomed");
+    vimg.width = g[0]; vimg.height = g[1];
+    vimg.src = guideSrc(id, false);
+    vimg.alt = `Picture guide: ${q.text}`;
+    $("#vtitle").textContent = `Q${id}. ${q.text}`;
+    const ids = guideIds(), k = ids.indexOf(id);
+    $("#vcount").textContent = `${k + 1} / ${ids.length}`;
+    $("#vprev").disabled = k <= 0;
+    $("#vnext").disabled = k >= ids.length - 1;
+  }
+  function openViewer(id){
+    showInViewer(id);
+    document.documentElement.classList.add("noscroll");
+    if (!viewer.open) viewer.showModal();
+    $("#vclose").focus();
+  }
+  function stepViewer(d){
+    const ids = guideIds(), k = ids.indexOf(viewerId);
+    if (k + d >= 0 && k + d < ids.length) showInViewer(ids[k + d]);
+  }
+  viewer.addEventListener("close", () => {
+    document.documentElement.classList.remove("noscroll");
+    const id = viewerId; viewerId = null;
+    const el = document.getElementById("q" + id);
+    if (el){ el.scrollIntoView({block: "nearest"}); const b = el.querySelector("[data-zoom], [data-guide]"); if (b) b.focus({preventScroll: true}); }
+  });
+  if (matchMedia("(pointer: coarse)").matches) $("#vfoot").textContent = "Tap the picture to zoom · pinch to zoom further · ✕ closes";
+  $("#vclose").addEventListener("click", () => viewer.close());
+  $("#vprev").addEventListener("click", () => stepViewer(-1));
+  $("#vnext").addEventListener("click", () => stepViewer(1));
+  viewer.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft"){ e.preventDefault(); stepViewer(-1); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); stepViewer(1); }
+  });
+  stage.addEventListener("click", e => {
+    if (e.target !== vimg){ if (!stage.classList.contains("zoomed")) viewer.close(); return; }
+    if (stage.classList.contains("zoomed")){ stage.classList.remove("zoomed"); return; }
+    // Zoom to natural size, keeping the clicked point under the pointer.
+    const r = vimg.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const sr = stage.getBoundingClientRect();
+    stage.classList.add("zoomed");
+    if (vimg.naturalWidth <= sr.width && vimg.naturalHeight <= sr.height){ stage.classList.remove("zoomed"); return; }
+    stage.scrollLeft = fx * vimg.offsetWidth - (e.clientX - sr.left);
+    stage.scrollTop = fy * vimg.offsetHeight - (e.clientY - sr.top);
+  });
   $("#resetBtn").addEventListener("click", () => { answers = {}; skipped = {}; openSp = null; showAll = false; refresh(); window.scrollTo({top: 0, behavior: "smooth"}); });
   $("#moreBtn").addEventListener("click", () => { showAll = !showAll; renderResults(); });
   $("#suggestBtn").addEventListener("click", () => {
@@ -376,14 +504,18 @@ footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);f
   Promise.all([
     fetch("key-data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch("ml-models.json").then(r => r.ok ? r.json() : null).catch(() => null),
-  ]).then(([data, models]) => {
+    fetch("guide/guides.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  ]).then(([data, models, guides]) => {
     K = data;
     M = models;
+    G = guides || {};
     const valid = new Set(K.questions.map(q => q.id));
     load();
     for (const k of Object.keys(answers)) if (!valid.has(+k)) delete answers[k];
     for (const k of Object.keys(skipped)) if (!valid.has(+k)) delete skipped[k];
     $("#expert").checked = showExpert;
+    $("#guidesAll").checked = guidesAll;
+    $("#guidesSwitch").hidden = !Object.keys(G).length;
     $("#nsp").textContent = K.species.length;
     $("#credit").textContent = K.credit;
     refresh();

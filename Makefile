@@ -1,7 +1,7 @@
 # Reproduce everything: make all   (inside the spider-morphology-ml environment)
 PY ?= python
 
-.PHONY: all data evaluate notebook shap diagnostics key models android-assets apk test
+.PHONY: all data evaluate notebook shap diagnostics key models guides android-assets apk test
 all: data evaluate notebook shap diagnostics key models android-assets
 
 data:
@@ -24,6 +24,10 @@ key:
 
 models:
 	$(PY) src/build_ml_models.py
+
+# Web-sized picture guides (docs/guide/) from the source PNGs in "Pic web/".
+guides:
+	$(PY) src/build_guides.py
 
 # Copy docs/ into the Android project's assets (see android/README.md).
 android-assets:

@@ -4,3 +4,6 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .claude/
+
+# Source PNGs for docs/guide/ (86 MB); build with `make guides`
+Pic web/

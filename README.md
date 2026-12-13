@@ -168,6 +168,10 @@ ranked by the share of your answers they match. There are 31 multiple-choice que
 17 basic and 14 expert. There are also 14 measurement questions (9 basic, 5 expert).
 A "Suggest a question" button picks the unanswered question that best splits the
 species still in the running.
+Every question except Q30 has a picture guide: a labelled plate of the character and its
+options, shown inside the question card and in a full-screen viewer with zoom.
+`src/build_guides.py` (`make guides`) turns the source PNGs in `Pic web/` into the web-sized
+WebP files in `docs/guide/` (86 MB down to 11 MB).
 
 - Questions and answer options come from `data/raw/website_questions_v2.xlsx` (sheet
   `Sheet1`), which asks in plain language rather than in the data's own terms.
