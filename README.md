@@ -36,7 +36,7 @@ Released under [CC BY 4.0](data/LICENSE) with his agreement. Please credit him w
 | `data/raw/website_questions_v2.xlsx` | **Question table used by the web app**: 45 plain-language questions, replacing the workbook's 62-question `Website_Questions` sheet. Mapped onto the workbook's data columns by `src/question_mapping.py`; see [docs/question-mapping.md](docs/question-mapping.md) |
 | `data/processed/spiders.csv` | Tidy table built from `Sheet1` by `src/prepare_data.py`: snake_case columns, whitespace cleaned, `specimen_id` kept for joins |
 | `data/data_dictionary.csv` | One row per column: original header, abbreviation, unit, type, role, levels, missing values, and the share of species in which the column is constant |
-| `data/raw/legacy/` | The workbook the original notebook used (v1, 1,721 rows × 38 columns), a 45-row species-level summary table (v0), and earlier drafts. See [data/README.md](data/README.md) |
+| `data/raw/legacy/` | The workbook the original notebook used (v1, 1,721 rows × 38 columns), and a 45-row species-level summary table (v0). See [data/README.md](data/README.md) |
 
 The processed table has 1,721 specimens of 45 species (25 to 66 per species).
 Predictors are 25 numeric and 30 categorical characters. `specimen_id` is **excluded from the
@@ -155,10 +155,8 @@ Differences between the notebook and this repository:
    reaches 0.8435 hold-out accuracy. Sub-ranges sit inside each species' literature range,
    so size alone already encodes much of the species label.
 
-Figures from the original notebook (Colab) are kept in `figures/original_notebook/`. They come
-from legacy v1 and the hold-out protocol, so they are not directly comparable with the tables above.
-The notebook itself is stored as code only: its cell outputs were those same figures, so stripping
-them removed 26 MB of duplicates and nothing else.
+The notebook is stored as code only. Its figures came from legacy v1 and the hold-out protocol,
+so they are not comparable with the tables above; re-run it in Colab to see them.
 
 ## Interactive identification key
 
@@ -227,9 +225,9 @@ data/        raw/ (canonical workbook, website_questions_v2.xlsx, legacy/), proc
 src/         prepare_data.py, models.py, train_evaluate.py, explain_shap.py,
              reproduce_notebook.py, data_diagnostics.py, build_key.py,
              question_mapping.py, build_ml_models.py, sync_android_assets.py
-notebooks/   original Colab notebook, code only (outputs stripped; they are the files in figures/original_notebook/)
+notebooks/   original Colab notebook, code only
 results/     metrics CSV/JSON, confusion matrices, SHAP table, diagnostics
-figures/     figures produced by src/, original_notebook/ figures
+figures/     figures produced by src/
 docs/        interactive identification key (GitHub Pages): index.html, key-data.json, ml-models.json
 android/     the same key as an offline Android app (minimal WebView)
 tests/       pytest unit tests and smoke test
