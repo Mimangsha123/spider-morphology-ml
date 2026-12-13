@@ -1,8 +1,10 @@
 """Train and export browser-ready ML models to docs/ml-models.json.
 
-Models are trained on the 62 website-question features (from Sheet1 specimens
+Models are trained on the 45 website-question features (from Sheet1 specimens
 plus Species_Profiles ranges/states) with missing-feature dropout augmentation
 so they remain accurate in the browser even when many questions are skipped.
+Questions come from `data/raw/website_questions_v2.xlsx` via `src/build_key.py`;
+`src/question_mapping.py` translates its option labels onto the data's own states.
 
 Exported models (100% client-side JS inference, no backend needed):
   - Logistic Regression (masked dot-product + softmax)
@@ -25,6 +27,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 from sklearn.tree import DecisionTreeClassifier
 
+import question_mapping as qmap
+from build_key import QUESTIONS_PATH, QUESTIONS_SHEET
 from prepare_data import RAW_DEFAULT, ROOT
 
 KEY_PATH = ROOT / "docs" / "key-data.json"
@@ -33,8 +37,8 @@ SEED = 42
 
 
 def build_feature_matrix(key: dict, rng: np.random.Generator):
-    """Build (1721 x 62) raw matrix aligned with key['questions'] and target y."""
-    w = pd.read_excel(RAW_DEFAULT, sheet_name="Website_Questions")
+    """Build (1721 x n_questions) raw matrix aligned with key['questions'] and target y."""
+    w = pd.read_excel(QUESTIONS_PATH, sheet_name=QUESTIONS_SHEET)
     w["Q#"] = w["Q#"].ffill()
     spec = pd.read_excel(RAW_DEFAULT, sheet_name="Sheet1")
     spec["Species"] = spec["Species"].str.strip()
@@ -48,14 +52,19 @@ def build_feature_matrix(key: dict, rng: np.random.Generator):
     for q in key["questions"]:
         qid = q["id"]
         row = w[w["Q#"] == qid].iloc[0]
-        col_name = str(row["Data column"])
+        col_name = qmap.canonical_column(str(row["Data column"]))
         n = len(spec)
         arr = np.full(n, np.nan, dtype=float)
 
         if q["source"] == "Sheet1":
             s = spec[col_name]
             if q["kind"] == "choice":
-                opt_map = {opt: i for i, opt in enumerate(q["options"])}
+                # A data state may be covered by several options; a specimen can only carry
+                # one feature value, so the first option that covers it wins.
+                opt_map: dict[str, int] = {}
+                for i, opt in enumerate(q["options"]):
+                    for state in qmap.option_states(qid, opt):
+                        opt_map.setdefault(state, i)
                 for idx, val in enumerate(s):
                     if pd.notna(val):
                         v = str(val).strip()
@@ -108,7 +117,7 @@ def compute_scalers(X_raw: np.ndarray, q_meta: list[dict]) -> list[dict]:
 
 
 def encode_matrix(X_raw: np.ndarray, q_meta: list[dict], nan_for_missing: bool) -> np.ndarray:
-    """Encode raw (N x 62) matrix into expanded numeric + one-hot matrix."""
+    """Encode the raw (N x n_questions) matrix into expanded numeric + one-hot columns."""
     n = X_raw.shape[0]
     total_dim = sum(1 if qm["kind"] == "number" else qm["n_options"] for qm in q_meta)
     fill = np.nan if nan_for_missing else 0.0

@@ -19,6 +19,16 @@ collaborator's `spider_dataset 3 merged.xlsx`. Its `Sheet1` is identical to the 
 `Website_Questions_ADDED.xlsx` (107 extra questions) from the collaborator's folder is **not** included yet.
 It belongs to the identification-key work.
 
+## Question table for the web app
+
+`website_questions_v2.xlsx` (sheet `Sheet1`, 275 rows x 9 columns) is the question table the web app
+uses: 45 plain-language questions with their options, replacing the canonical workbook's 62-question
+`Website_Questions` sheet. Same column layout (`Q#`, `Group`, `Question`, `Data column`, `Answer type`,
+`Level`, `Option`, `Species that can show it`, `Specimens`). Its option labels and some of its
+`Data column` names are not the canonical workbook's; `src/question_mapping.py` holds the translation
+and `docs/question-mapping.md` explains how it was derived and where it is uncertain.
+The canonical workbook stays the only source of measurements and character states.
+
 ## Derived files
 
 - `processed/spiders.csv`: `Sheet1` with snake_case column names, whitespace-normalised text, "NR"/blank → missing.

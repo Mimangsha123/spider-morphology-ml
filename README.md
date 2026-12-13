@@ -33,6 +33,7 @@ Released under [CC BY 4.0](data/LICENSE) with his agreement. Please credit him w
 | File | What it is |
 |---|---|
 | `data/raw/spider_dataset_v3_merged.xlsx` | **Canonical workbook.** `Sheet1` has 1,721 specimen rows × 57 columns. Other sheets hold the identification-key material: `Website_Questions`, `Species_Profiles`, `Split_Characters`, per-character key sheets and `Measurement_Sources` |
+| `data/raw/website_questions_v2.xlsx` | **Question table used by the web app**: 45 plain-language questions, replacing the workbook's 62-question `Website_Questions` sheet. Mapped onto the workbook's data columns by `src/question_mapping.py`; see [docs/question-mapping.md](docs/question-mapping.md) |
 | `data/processed/spiders.csv` | Tidy table built from `Sheet1` by `src/prepare_data.py`: snake_case columns, whitespace cleaned, `specimen_id` kept for joins |
 | `data/data_dictionary.csv` | One row per column: original header, abbreviation, unit, type, role, levels, missing values, and the share of species in which the column is constant |
 | `data/raw/legacy/` | The workbook the original notebook used (v1, 1,721 rows × 38 columns), a 45-row species-level summary table (v0), and earlier drafts. See [data/README.md](data/README.md) |
@@ -156,21 +157,30 @@ Differences between the notebook and this repository:
 
 Figures from the original notebook (Colab) are kept in `figures/original_notebook/`. They come
 from legacy v1 and the hold-out protocol, so they are not directly comparable with the tables above.
+The notebook itself is stored as code only: its cell outputs were those same figures, so stripping
+them removed 26 MB of duplicates and nothing else.
 
 ## Interactive identification key
 
 `docs/` holds a static web app served by GitHub Pages, with no build step and no server.
-It is a multi-entry key: you answer any of 62 questions, in any order, and species are
-ranked by the share of your answers they match. There are 43 multiple-choice questions:
-28 basic and 15 expert. There are also 19 measurement questions.
+It is a multi-entry key: you answer any of 45 questions, in any order, and species are
+ranked by the share of your answers they match. There are 31 multiple-choice questions:
+17 basic and 14 expert. There are also 14 measurement questions (9 basic, 5 expert).
 A "Suggest a question" button picks the unanswered question that best splits the
 species still in the running.
 
-- Questions and answer options come from the workbook's `Website_Questions` sheet.
-  The eight "calculated automatically" ratio questions are not asked.
-- Each species' possible answers come from `Species_Profiles` for questions 1–39 and from
-  the per-specimen values in `Sheet1` for questions 40–62. A species can show more than one
-  state for a character.
+- Questions and answer options come from `data/raw/website_questions_v2.xlsx` (sheet
+  `Sheet1`), which asks in plain language rather than in the data's own terms.
+- `src/question_mapping.py` translates that sheet onto the workbook's data columns: renamed
+  columns, option labels that cover several data states (the key's "Oval or rounded" prosoma
+  covers `oval`, `broadly oval` and `rounded`), two options answered from a second column,
+  and one question asked as Small/Medium/Large over a numeric column. Each grouping was
+  checked against the sheet's own species and specimen counts; 221 of its 228 options
+  reproduce exactly. [docs/question-mapping.md](docs/question-mapping.md) documents the
+  mapping and the seven that do not.
+- Each species' possible answers come from `Species_Profiles` where the question's data
+  column lives there, otherwise from the per-specimen values in `Sheet1`. A species can
+  show more than one state for a character.
 - A measurement counts as a match inside the species' range, and as half a match within 15%
   outside it.
 - `src/build_key.py` regenerates `docs/key-data.json`, and a test checks the committed copy is current.
@@ -180,6 +190,15 @@ Known data issue: for 9 species, the body lengths in `Sheet1` lie outside the
 *Apochinomma elongatum*: 13.27–13.86 mm vs 5.03–7.25 mm. The key uses the profile ranges.
 
 To run locally: `python -m http.server --directory docs`, then open http://localhost:8000.
+
+### As an Android app
+
+`android/` wraps the same `docs/index.html` in a WebView: one Activity, one dependency
+(`androidx.webkit`), **no permissions at all**, and the questions, species data and trained models
+bundled in the APK, so the app is fully offline. `make apk` syncs `docs/` into the app's assets and
+assembles a 1.8 MB debug APK (AGP 9.5.3, Gradle 9.9.3, JDK 17, platform 36, `minSdk 26`). The
+Android SDK is not shipped here — see [android/README.md](android/README.md) for the toolchain and
+for signing a release build.
 
 ## Reproduce
 
@@ -200,13 +219,15 @@ committed copy, runs the tests and runs the evaluation on a 6-per-species sample
 ## Repository layout
 
 ```
-data/        raw/ (canonical workbook + legacy/), processed/spiders.csv, data_dictionary.csv, LICENSE (CC BY 4.0)
+data/        raw/ (canonical workbook, website_questions_v2.xlsx, legacy/), processed/spiders.csv, data_dictionary.csv, LICENSE (CC BY 4.0)
 src/         prepare_data.py, models.py, train_evaluate.py, explain_shap.py,
-             reproduce_notebook.py, data_diagnostics.py, build_key.py
-notebooks/   original Colab notebook (unchanged)
+             reproduce_notebook.py, data_diagnostics.py, build_key.py,
+             question_mapping.py, build_ml_models.py, sync_android_assets.py
+notebooks/   original Colab notebook, code only (outputs stripped; they are the files in figures/original_notebook/)
 results/     metrics CSV/JSON, confusion matrices, SHAP table, diagnostics
 figures/     figures produced by src/, original_notebook/ figures
-docs/        interactive identification key (GitHub Pages) + key-data.json
+docs/        interactive identification key (GitHub Pages): index.html, key-data.json, ml-models.json
+android/     the same key as an offline Android app (minimal WebView)
 tests/       pytest unit tests and smoke test
 ```
 

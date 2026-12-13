@@ -1,0 +1,10 @@
+# Gradle / Android build output
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.cxx/
+
+# The app's web assets are copied from docs/ by `make android-assets`.
+app/src/main/assets/

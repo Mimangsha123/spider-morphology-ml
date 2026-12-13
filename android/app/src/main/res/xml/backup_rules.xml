@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and below. Nothing here is worth restoring onto a new device: the only stored
+     state is the "expert questions" toggle the page keeps in localStorage. -->
+<full-backup-content>
+    <exclude domain="root" />
+</full-backup-content>
