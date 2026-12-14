@@ -273,8 +273,8 @@ html.noscroll{overflow:hidden}
       }
       return {sp, s, n, bad, frac: n ? s / n : 0, prob: probs ? probs[idx] : null};
     }).sort((a, b) => {
-      if (probs) return b.prob - a.prob || b.frac - a.frac || a.bad - b.bad || a.sp.localeCompare(b.sp);
-      return b.frac - a.frac || a.bad - b.bad || b.n - a.n || a.sp.localeCompare(b.sp);
+      // Matching answers decide the order; the Random Forest score only breaks ties.
+      return b.frac - a.frac || a.bad - b.bad || b.n - a.n || (probs ? b.prob - a.prob : 0) || a.sp.localeCompare(b.sp);
     });
   }
 
