@@ -1,4 +1,4 @@
-# Spider Key — Android app
+# Spi Web — Android app
 
 The identification key as an offline Android app: one Activity, one WebView, and the same
 `docs/index.html` that GitHub Pages serves. The key data and the trained models are bundled in

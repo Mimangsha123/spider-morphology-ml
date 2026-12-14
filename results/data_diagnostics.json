@@ -1,6 +1,6 @@
 {
   "canonical_v3": {
-    "n_predictors": 55,
+    "n_predictors": 50,
     "predictors_constant_within_every_species": [
       "cheliceral_teeth_count",
       "promarginal_teeth_count",
@@ -30,8 +30,8 @@
         "cv_of_species_means": 0.7467
       },
       "abdomen_length_mm": {
-        "median_within_species_cv": 0.0827,
-        "cv_of_species_means": 0.7353
+        "median_within_species_cv": 0.0687,
+        "cv_of_species_means": 0.7291
       },
       "total_leg_length_i_mm": {
         "median_within_species_cv": 0.0575,

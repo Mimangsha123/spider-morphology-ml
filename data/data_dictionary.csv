@@ -1,8 +1,8 @@
 column,original_header,label,abbreviation,unit,type,role,n_unique,n_missing,share_species_constant,min,max
 specimen_id,m,Specimen ID,m,,id,identifier (not a predictor),1721,0,,,
 species,Species,Species,,,categorical,target,45,0,,,
-prosoma_shape,Prosoma Shape (PrS),Prosoma Shape,PrS,,categorical,predictor,40,0,0.711,,
-carapace_marking,Carapace Marking (CM),Carapace Marking,CM,,categorical,predictor,237,0,0.0,,
+prosoma_shape,Prosoma Shape (PrS),Prosoma Shape,PrS,,categorical,predictor,40,0,0.667,,
+carapace_marking,Carapace Marking (CM),Carapace Marking,CM,,categorical,predictor,234,0,0.0,,
 abdomen_size,Abdomen Size (Abd),Abdomen Size,Abd,,categorical,predictor,3,0,0.511,,
 abdomen_shape,Abdomen Shape (AbdS),Abdomen Shape,AbdS,,categorical,predictor,62,0,0.0,,
 abdominal_folium_pattern,Abdominal Folium Pattern (AFP),Abdominal Folium Pattern,AFP,,categorical,predictor,995,0,0.0,,
@@ -41,18 +41,13 @@ total_leg_length_ii_mm,"Total Leg Length II (Leg II, mm)",Total Leg Length II,Le
 total_leg_length_iii_mm,"Total Leg Length III (Leg III, mm)",Total Leg Length III,Leg III,mm,numeric,predictor,893,0,0.0,2.95,52.22
 total_leg_length_iv_mm,"Total Leg Length IV (Leg IV, mm)",Total Leg Length IV,Leg IV,mm,numeric,predictor,1030,0,0.0,4.18,81.08
 chelicera_length_mm,"Chelicera Length (CH, mm)",Chelicera Length,CH,mm,numeric,predictor,159,0,0.0,0.17,2.57
-carapace_length_mm,"Carapace Length (CL, mm)",Carapace Length,CL,mm,numeric,predictor,481,0,0.0,1.02,13.98
-carapace_width_mm,"Carapace Width (CW, mm)",Carapace Width,CW,mm,numeric,predictor,436,0,0.0,0.79,10.12
-abdomen_length_mm,"Abdomen Length (AL, mm)",Abdomen Length,AL,mm,numeric,predictor,660,0,0.0,1.56,27.06
+abdomen_length_mm,"Abdomen Length (AL, mm)",Abdomen Length,AL,mm,numeric,predictor,768,0,0.0,1.56,27.06
 abdomen_width_mm,"Abdomen Width (AW, mm)",Abdomen Width,AW,mm,numeric,predictor,554,0,0.0,1.2,14.1
 sternum_length_mm,"Sternum Length (SL, mm)",Sternum Length,SL,mm,numeric,predictor,306,0,0.0,0.46,6.54
 sternum_width_mm,"Sternum Width (SW, mm)",Sternum Width,SW,mm,numeric,predictor,295,0,0.0,0.42,5.65
 web_pattern,Web Pattern (WP),Web Pattern,WP,,categorical,predictor,5,0,1.0,,
-prosoma_aspect_ratio,Prosoma Aspect Ratio (PAR),Prosoma Aspect Ratio,PAR,,numeric,predictor,598,0,0.0,0.912,2.1
-carapace_aspect_ratio,Carapace Aspect Ratio (CAR),Carapace Aspect Ratio,CAR,,numeric,predictor,365,0,0.0,1.024,1.628
-abdomen_aspect_ratio,Abdomen Aspect Ratio (AAR),Abdomen Aspect Ratio,AAR,,numeric,predictor,723,0,0.0,0.637,2.708
-sternum_aspect_ratio,Sternum Aspect Ratio (SAR),Sternum Aspect Ratio,SAR,,numeric,predictor,297,0,0.0,0.932,1.391
-relative_abdomen_length_pct,"Relative Abdomen Length (RAL, %)",Relative Abdomen Length,RAL,%,numeric,predictor,1679,0,0.0,18.837,113.485
-total_relative_leg_length_pct,"Total Relative Leg Length (TRLL, %)",Total Relative Leg Length,TRLL,%,numeric,predictor,1719,0,0.0,204.457,2196.382
-leg_i_iii_length_ratio,Leg I/III Length Ratio (Leg I/III),Leg I/III Length Ratio,Leg I/III,,numeric,predictor,706,0,0.0,0.981,2.22
-relative_chelicera_length_pct,"Relative Chelicera Length (RCHL, %)",Relative Chelicera Length,RCHL,%,numeric,predictor,1400,0,0.0,2.211,10.581
+prosoma_aspect_ratio,Prosoma Aspect Ratio (PAR),Prosoma Aspect Ratio,PAR,,numeric,predictor,1477,0,0.0,0.917883211678832,2.09565217391304
+sternum_aspect_ratio,Sternum Aspect Ratio (SAR),Sternum Aspect Ratio,SAR,,numeric,predictor,1068,0,0.0,0.936363636363636,1.46875
+total_relative_leg_length_pct,"Total Relative Leg Length (TRLL, %)",Total Relative Leg Length,TRLL,%,numeric,predictor,1718,0,0.0,208.487914558741,2189.4472361809
+leg_i_iii_length_ratio,Leg I/III Length Ratio (Leg I/III),Leg I/III Length Ratio,Leg I/III,,numeric,predictor,1682,0,0.0,0.987012987012987,2.20359666024406
+relative_chelicera_length_pct,"Relative Chelicera Length (RCHL, %)",Relative Chelicera Length,RCHL,%,numeric,predictor,1536,0,0.0,2.25398570643211,10.5702364394993

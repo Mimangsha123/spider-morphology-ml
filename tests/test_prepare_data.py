@@ -87,7 +87,7 @@ PROCESSED = ROOT / "data" / "processed" / "spiders.csv"
 def test_processed_table_shape_and_dictionary():
     df = load_processed()
     dd = pd.read_csv(ROOT / "data" / "data_dictionary.csv")
-    assert df.shape == (1721, 57)
+    assert df.shape == (1721, 52)
     assert df[TARGET].nunique() == 45
     assert df[ID_COL].is_unique
     assert list(dd["column"]) == list(df.columns)

@@ -1,6 +1,6 @@
 """Build the tidy specimen table and data dictionary from the canonical workbook.
 
-Input : data/raw/spider_dataset_v3_merged.xlsx  (sheet "Sheet1", 1721 rows x 57 columns)
+Input : data/raw/master_sheet.xlsx  (sheet "Sheet1", 1721 rows x 52 columns)
 Output: data/processed/spiders.csv
         data/data_dictionary.csv
 
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_DEFAULT = ROOT / "data" / "raw" / "spider_dataset_v3_merged.xlsx"
+RAW_DEFAULT = ROOT / "data" / "raw" / "master_sheet.xlsx"
 SHEET = "Sheet1"
 
 ID_COL = "specimen_id"

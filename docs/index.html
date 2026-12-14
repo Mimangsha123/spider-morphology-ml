@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spider Identification Key</title>
-<meta name="description" content="Interactive multi-entry key to 45 spider species from morphological characters. Morphological data measured by Mimangsa Darshan Chakraborty, Shruti Smita Malik and Guruswami Gurusubramanian.">
+<title>Spi Web — Spider identification key</title>
+<meta name="description" content="Spi Web: an interactive multi-entry key to 45 spider species from morphological characters. Morphological data measured by Mimangsa Darshan Chakraborty, Shruti Smita Malik and Guruswami Gurusubramanian.">
 <style>
 :root{
   --bg:#f7f6f2; --panel:#ffffff; --ink:#1d1f1c; --muted:#62675f; --line:#dcdcd4;
@@ -33,6 +33,7 @@ a{color:var(--accent)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 header{padding:28px 0 12px;text-align:center}
 h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{margin:0 0 8px;color:var(--accent);font-weight:600;letter-spacing:.02em}
 .lede{color:var(--muted);margin:0 auto;max-width:62ch}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:12px 0 16px;border-bottom:1px solid var(--line)}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -58,6 +59,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:20p
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
 .opt{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:center;line-height:1.3}
 .opt small{color:var(--muted);margin-left:6px;font-size:.75rem}
+.opt .rule{display:block;margin:2px 0 0;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"] .rule{color:inherit;opacity:.85}
 .opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .opt[aria-pressed="true"] small{color:inherit;opacity:.8}
 .opt.dim{opacity:.45}
@@ -126,7 +129,8 @@ html.noscroll{overflow:hidden}
 <body>
 <div class="wrap">
   <header>
-    <h1>Spider identification key</h1>
+    <h1>Spi Web</h1>
+    <p class="sub">Spider identification key</p>
     <p class="lede">Answer any questions you can, in any order. Skip what you can't see — species update live.
       Covers <span id="nsp">45</span> species; epigyne questions apply to adult females.</p>
   </header>
@@ -174,7 +178,7 @@ html.noscroll{overflow:hidden}
   "use strict";
   const $ = s => document.querySelector(s);
   const TOL = 0.15;              // numeric answers within 15% outside a species' range count as half a match
-  const STORE = "spider-key-v1";
+  const STORE = "spi-web-v2";   // v2: 44-question master-sheet key (question ids changed)
   let K, M = null, answers = {}, skipped = {}, openSp = null, showAll = false, showExpert = false;
   let G = {}, guideOpen = {}, guidesAll = false, viewerId = null;   // picture guides: id -> [w, h]
 
@@ -299,12 +303,12 @@ html.noscroll{overflow:hidden}
     let body;
     if (q.kind === "choice"){
       body = `<div class="opts" role="group" aria-label="${esc(q.text)}">` + q.options.map((o, i) =>
-        `<button type="button" class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${a === i}">${esc(o)}</button>`
+        `<button type="button" class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${a === i}">${esc(o)}${q.hints && q.hints[i] ? `<span class="rule">${esc(q.hints[i])}</span>` : ""}</button>`
       ).join("") + skipBtn + `</div>`;
     } else {
       const step = q.integer ? "1" : "any";
       body = `<div class="num"><input type="number" inputmode="decimal" step="${step}" min="0" data-num="${q.id}" aria-label="${esc(q.text)}" value="${done ? a : ""}" placeholder="${q.unit || "value"}">
-        ${q.unit ? `<span class="hint">${esc(q.unit)}</span>` : ""}${skipBtn}</div>`;
+        ${q.unit ? `<span class="hint">${esc(q.unit)}</span>` : ""}</div>`;
     }
     return `<div class="q${done ? " done" : ""}" id="q${q.id}"><div class="qhead"><p class="qtext">${esc(q.text)}</p><span>${tag} ${clear}</span></div>${guideHtml(q)}${body}</div>`;
   }

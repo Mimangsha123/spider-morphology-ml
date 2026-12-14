@@ -18,9 +18,9 @@ morphological characters: size measurements, carapace and abdomen shape and colo
 chelicerae, legs, spinnerets and female genitalia? Which characters carry the signal?
 
 **Short answer.** Yes, on this dataset almost perfectly. Logistic regression, random forest
-and an RBF SVM reach a macro-F1 of 1.000 in 5-fold stratified cross-validation, KNN 0.998 and
-a tuned decision tree 0.992. Categorical characters alone give the same ceiling. Size and
-ratio measurements alone reach 0.945–0.993. Specimens of a species are very similar to each
+and an RBF SVM reach a macro-F1 of 1.000 in 5-fold stratified cross-validation, KNN 0.999 and
+a tuned decision tree 0.991. Categorical characters alone reach 0.988–1.000. Size and
+ratio measurements alone reach 0.957–0.994. Specimens of a species are very similar to each
 other in this table (see [Data structure](#data-structure-and-what-it-means-for-the-scores)),
 so these scores are an upper bound. Identifying specimens from new localities or scored by
 other observers needs an independent test set.
@@ -32,14 +32,14 @@ Released under [CC BY 4.0](data/LICENSE) with his agreement. Please credit him w
 
 | File | What it is |
 |---|---|
-| `data/raw/spider_dataset_v3_merged.xlsx` | **Canonical workbook.** `Sheet1` has 1,721 specimen rows × 57 columns. Other sheets hold the identification-key material: `Website_Questions`, `Species_Profiles`, `Split_Characters`, per-character key sheets and `Measurement_Sources` |
-| `data/raw/website_questions_v2.xlsx` | **Question table used by the web app**: 45 plain-language questions, replacing the workbook's 62-question `Website_Questions` sheet. Mapped onto the workbook's data columns by `src/question_mapping.py`; see [docs/question-mapping.md](docs/question-mapping.md) |
+| `data/raw/master_sheet.xlsx` | **Master sheet, the only data source.** `Sheet1` has 1,721 specimen rows × 52 columns. Other sheets hold the identification-key material: `Species_Profiles`, `Split_Characters`, per-character key sheets and `Measurement_Sources` |
+| `data/raw/website_questions.xlsx` | **Question table used by the web app**: 44 plain-language questions. Each question names a master-sheet column and each option is one of that column's states |
 | `data/processed/spiders.csv` | Tidy table built from `Sheet1` by `src/prepare_data.py`: snake_case columns, whitespace cleaned, `specimen_id` kept for joins |
 | `data/data_dictionary.csv` | One row per column: original header, abbreviation, unit, type, role, levels, missing values, and the share of species in which the column is constant |
 | `data/raw/legacy/` | The workbook the original notebook used (v1, 1,721 rows × 38 columns), and a 45-row species-level summary table (v0). See [data/README.md](data/README.md) |
 
 The processed table has 1,721 specimens of 45 species (25 to 66 per species).
-Predictors are 25 numeric and 30 categorical characters. `specimen_id` is **excluded from the
+Predictors are 20 numeric and 30 categorical characters. `specimen_id` is **excluded from the
 predictors**: IDs run in species order (`S0001…`), so including them would leak the label.
 
 ### Data structure and what it means for the scores
@@ -48,7 +48,7 @@ All rows are physical measurements and scorings of individual specimens by the d
 The numbers below are computed by `src/data_diagnostics.py` (`results/data_diagnostics.json`)
 and describe how much specimens vary within each species:
 
-- **Many characters are fixed within species.** 14 of 55 predictors take a single value in
+- **Many characters are fixed within species.** 14 of 50 predictors take a single value in
   every species, e.g. teeth counts, sternum shape and spinneret type. Those 14 alone already
   separate 24 of the 45 species.
 - **Size varies little within species.** The median within-species coefficient of variation
@@ -68,7 +68,7 @@ within this collection. They are optimistic for specimens from other sites or ob
 
 ```mermaid
 flowchart LR
-    A["spider_dataset_v3_merged.xlsx<br/>Sheet1 · 1,721 × 57"] -->|prepare_data.py| B["spiders.csv<br/>+ data_dictionary.csv"]
+    A["master_sheet.xlsx<br/>Sheet1 · 1,721 × 52"] -->|prepare_data.py| B["spiders.csv<br/>+ data_dictionary.csv"]
     B -->|train_evaluate.py| C["5-fold stratified CV<br/>LR · KNN · DT · RF · SVM<br/>× 3 feature sets"]
     C --> D["results/metrics_*.csv<br/>per_species_f1.csv<br/>confusion_*.csv"]
     B -->|explain_shap.py| E["SHAP: RF + LR<br/>aggregated per character"]
@@ -87,30 +87,30 @@ Metrics are accuracy, balanced accuracy, macro-F1, per-species F1 and confusion 
 
 ## Results
 
-All numbers come from `results/metrics_summary.csv`: mean ± SD over the 5 folds of the canonical v3 table.
+All numbers come from `results/metrics_summary.csv`: mean ± SD over the 5 folds of the master sheet.
 
-**All characters (55 predictors)**
+**All characters (50 predictors)**
 
 | Model | Accuracy | Balanced accuracy | Macro-F1 |
 |---|---|---|---|
 | Logistic regression | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 |
 | Random forest | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 |
 | SVM (RBF) | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 | 1.0000 ± 0.0000 |
-| KNN (k = 5) | 0.9983 ± 0.0026 | 0.9979 ± 0.0033 | 0.9981 ± 0.0030 |
-| Decision tree (tuned) | 0.9924 ± 0.0076 | 0.9920 ± 0.0081 | 0.9918 ± 0.0084 |
+| KNN (k = 5) | 0.9988 ± 0.0026 | 0.9985 ± 0.0033 | 0.9986 ± 0.0031 |
+| Decision tree (tuned) | 0.9919 ± 0.0024 | 0.9913 ± 0.0021 | 0.9911 ± 0.0024 |
 
 **Feature-set ablation (macro-F1)**
 
-| Model | All | Categorical only (30) | Numeric only (25) |
+| Model | All | Categorical only (30) | Numeric only (20) |
 |---|---|---|---|
-| Logistic regression | 1.0000 | 1.0000 | 0.9627 |
-| Random forest | 1.0000 | 1.0000 | 0.9934 |
-| SVM (RBF) | 1.0000 | 0.9993 | 0.9531 |
-| KNN (k = 5) | 0.9981 | 0.9921 | 0.9452 |
-| Decision tree (tuned) | 0.9918 | 0.9913 | 0.9774 |
+| Logistic regression | 1.0000 | 0.9996 | 0.9608 |
+| Random forest | 1.0000 | 0.9989 | 0.9935 |
+| SVM (RBF) | 1.0000 | 0.9989 | 0.9565 |
+| KNN (k = 5) | 0.9986 | 0.9915 | 0.9595 |
+| Decision tree (tuned) | 0.9911 | 0.9878 | 0.9727 |
 
 Out-of-fold per-species F1 is 1.0 for every species with logistic regression, random forest
-and SVM. The lowest per-species F1 is 0.9286 (*Myrmarachne* sp., decision tree). See
+and SVM. The lowest per-species F1 is 0.9487 (*Neoscona triangula*, decision tree). See
 `results/per_species_f1.csv`.
 
 <p align="center">
@@ -121,8 +121,8 @@ and SVM. The lowest per-species F1 is 0.9286 (*Myrmarachne* sp., decision tree).
 **Which characters matter (SHAP).** Mean |SHAP| was computed on a stratified subsample of
 5 specimens per species, summed over each character's one-hot columns, and averaged over
 the 45 classes. For the random forest, the top characters are prosoma shape, chelicera shape,
-sternum shape, web pattern and spinneret type, several of them constant within species.
-Logistic regression spreads weight more evenly. Its top character is eye spacing.
+sternum shape, copulatory opening position and spinneret type, several of them constant within
+species. Logistic regression spreads weight more evenly. Its top character is relative chelicera length.
 Full table: `results/shap_importance.csv`.
 
 <p align="center"><img src="figures/shap_importance.png" width="60%" alt="Top 20 characters by SHAP importance"></p>
@@ -145,7 +145,7 @@ Differences between the notebook and this repository:
 
 1. **Data version.** The notebook used legacy v1, with 38 columns, free-text paraphrases
    (up to 672 levels per character) and size given as range strings. The headline results here
-   use the canonical v3 workbook: 57 columns, numeric measurements, plus leg, sternum and
+   use the master sheet: 52 columns, numeric measurements, plus leg, sternum and
    ratio characters. Four species names differ in spelling or whitespace between the two
    versions, e.g. " Hasarius adonsoni" vs "Hasarius adansoni".
 2. **Protocol.** The notebook reports a single 80/20 hold-out (345 test specimens). Here,
@@ -161,35 +161,26 @@ so they are not comparable with the tables above; re-run it in Colab to see them
 ## Interactive identification key
 
 `docs/` holds a static web app served by GitHub Pages, with no build step and no server.
-It is a multi-entry key: you answer any of 45 questions, in any order, and species are
-ranked by the share of your answers they match. There are 31 multiple-choice questions:
-17 basic and 14 expert. There are also 14 measurement questions (9 basic, 5 expert).
+It is a multi-entry key: you answer any of 44 questions, in any order, and species are
+ranked by the share of your answers they match. There are 30 multiple-choice questions:
+17 basic and 13 expert. There are also 14 measurement questions (9 basic, 5 expert).
 A "Suggest a question" button picks the unanswered question that best splits the
 species still in the running.
-Every question except Q30 has a picture guide: a labelled plate of the character and its
+Every question except Q29 (leg order) has a picture guide: a labelled plate of the character and its
 options, shown inside the question card and in a full-screen viewer with zoom.
 `src/build_guides.py` (`make guides`) turns the source PNGs in `Pic web/` into the web-sized
 WebP files in `docs/guide/` (86 MB down to 11 MB).
 
-- Questions and answer options come from `data/raw/website_questions_v2.xlsx` (sheet
-  `Sheet1`), which asks in plain language rather than in the data's own terms.
-- `src/question_mapping.py` translates that sheet onto the workbook's data columns: renamed
-  columns, option labels that cover several data states (the key's "Oval or rounded" prosoma
-  covers `oval`, `broadly oval` and `rounded`), two options answered from a second column,
-  and one question asked as Small/Medium/Large over a numeric column. Each grouping was
-  checked against the sheet's own species and specimen counts; 221 of its 228 options
-  reproduce exactly. [docs/question-mapping.md](docs/question-mapping.md) documents the
-  mapping and the seven that do not.
+- Questions and answer options come from `data/raw/website_questions.xlsx` (sheet `Sheet1`).
+  Every option is a state of the master-sheet column the question names, and the species
+  count of every option reproduces the sheet's own "Species that can show it"
+  (`tests/test_question_sheet.py`). An option's "Range / rule" (Q16, Q27) is shown under it.
 - Each species' possible answers come from `Species_Profiles` where the question's data
   column lives there, otherwise from the per-specimen values in `Sheet1`. A species can
   show more than one state for a character.
 - A measurement counts as a match inside the species' range, and as half a match within 15%
   outside it.
 - `src/build_key.py` regenerates `docs/key-data.json`, and a test checks the committed copy is current.
-
-Known data issue: for 9 species, the body lengths in `Sheet1` lie outside the
-`Species_Profiles` range used by the key's body-length question. One example is
-*Apochinomma elongatum*: 13.27–13.86 mm vs 5.03–7.25 mm. The key uses the profile ranges.
 
 To run locally: `python -m http.server --directory docs`, then open http://localhost:8000.
 
@@ -221,10 +212,10 @@ committed copy, runs the tests and runs the evaluation on a 6-per-species sample
 ## Repository layout
 
 ```
-data/        raw/ (canonical workbook, website_questions_v2.xlsx, legacy/), processed/spiders.csv, data_dictionary.csv, LICENSE (CC BY 4.0)
+data/        raw/ (master_sheet.xlsx, website_questions.xlsx, legacy/), processed/spiders.csv, data_dictionary.csv, LICENSE (CC BY 4.0)
 src/         prepare_data.py, models.py, train_evaluate.py, explain_shap.py,
              reproduce_notebook.py, data_diagnostics.py, build_key.py,
-             question_mapping.py, build_ml_models.py, sync_android_assets.py
+             build_ml_models.py, build_guides.py, sync_android_assets.py
 notebooks/   original Colab notebook, code only
 results/     metrics CSV/JSON, confusion matrices, SHAP table, diagnostics
 figures/     figures produced by src/

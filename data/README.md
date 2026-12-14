@@ -2,32 +2,29 @@
 
 Morphological data measured by Mimangsa Darshan Chakraborty (Mizoram University). Licensed CC BY 4.0 (see `LICENSE`).
 
-## Canonical source
+## Master sheet
 
-`raw/spider_dataset_v3_merged.xlsx` is the single source for all analyses. It is a byte-identical copy of the
-collaborator's `spider_dataset 3 merged.xlsx`. Its `Sheet1` is identical to the collaborator's `character data.xlsx`.
+`raw/master_sheet.xlsx` is the single source for all analyses and for the web app. It is a
+byte-identical copy of the collaborator's `MASTER SHEET.xlsx` (December 2026), which replaced the
+earlier `spider_dataset 3 merged.xlsx`.
 
 | Sheet | Rows × cols | Content |
 |---|---|---|
-| `Sheet1` | 1721 × 57 | Specimen × character matrix (input to `src/prepare_data.py`) |
-| `Website_Questions` | 435 × 9 | Question/option table for an interactive identification key (one question per block; options on following rows) |
-| `Species_Profiles` | 45 × 40 | Per-species ranges and character states |
-| `Split_Characters` | 1721 × 20 | Compound characters split into atomic states per specimen |
-| `*_Key` sheets | 14–45 rows | Per-character species summaries (prosoma, carapace, abdomen, folium, chelicera, eyes, legs, scopula, sternum, epigyne) |
+| `Sheet1` | 1721 × 52 | Specimen × character matrix (input to `src/prepare_data.py`) |
+| `Website_Questions` | 269 × 9 | The collaborator's copy of the question table |
+| `Species_Profiles` | 45 × 37 | Per-species ranges and character states |
+| `Split_Characters` | 1721 × 25 | Compound characters split into atomic states per specimen |
+| `*_Key` sheets | 14–61 rows | Per-character species summaries (prosoma, carapace, abdomen, folium, chelicera, eyes, legs, scopula, sternum, epigyne) |
 | `Measurement_Sources` | 45 × 7 | Per-species mean/SD of body and prosoma size |
-
-`Website_Questions_ADDED.xlsx` (107 extra questions) from the collaborator's folder is **not** included yet.
-It belongs to the identification-key work.
 
 ## Question table for the web app
 
-`website_questions_v2.xlsx` (sheet `Sheet1`, 275 rows x 9 columns) is the question table the web app
-uses: 45 plain-language questions with their options, replacing the canonical workbook's 62-question
-`Website_Questions` sheet. Same column layout (`Q#`, `Group`, `Question`, `Data column`, `Answer type`,
-`Level`, `Option`, `Species that can show it`, `Specimens`). Its option labels and some of its
-`Data column` names are not the canonical workbook's; `src/question_mapping.py` holds the translation
-and `docs/question-mapping.md` explains how it was derived and where it is uncertain.
-The canonical workbook stays the only source of measurements and character states.
+`raw/website_questions.xlsx` (sheet `Sheet1`, 269 rows × 10 columns) is the question table the web
+app uses: 44 plain-language questions with their options (`Q#`, `Group`, `Question`, `Data column`,
+`Answer type`, `Level`, `Option`, `Species that can show it`, `Specimens`, `Range / rule`). It is a
+copy of the collaborator's `WEBSITE Q Mim.xlsx`. Every `Data column` is a master-sheet column and
+every option is one of its states, so the app reads it without any translation;
+`tests/test_question_sheet.py` checks that every option's species count matches the sheet.
 
 ## Derived files
 

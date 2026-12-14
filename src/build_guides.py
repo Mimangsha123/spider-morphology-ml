@@ -13,7 +13,9 @@ For every question that has a picture this writes, under `docs/guide/`:
 plus `docs/guide/guides.json` ({"<id>": [width, height]}), which the web app reads to know
 which questions have a picture and to reserve its space before it loads.
 
-Where two pictures share a number, PREFER says which one to use.
+Where two pictures share a number, PREFER says which one to use. The pictures are numbered
+by the earlier 45-question table; `question_for` maps that number onto the current table, which
+dropped "How large are the spermathecae?" (old Q27) and moved every later question up by one.
 
 Usage:
     python src/build_guides.py [--src "Pic web"]
@@ -35,8 +37,16 @@ FULL_MAX = (1800, 2600)
 SMALL_W = 900
 QUALITY = 80
 
-# Question id -> source file to use when several pictures carry the same number.
+# Picture number -> source file to use when several pictures carry the same number.
 PREFER = {17: "Q17_all_options.png"}
+DROPPED = {27}  # old Q27 "How large are the spermathecae?" is no longer asked
+
+
+def question_for(picture_no: int) -> int | None:
+    """Current question id for a picture numbered by the old table, or None if dropped."""
+    if picture_no in DROPPED:
+        return None
+    return picture_no - 1 if picture_no > 27 else picture_no
 
 
 def question_id(name: str) -> int | None:
@@ -51,12 +61,15 @@ def pick_sources(src: Path) -> dict[int, Path]:
         if qid is not None:
             by_id.setdefault(qid, []).append(p)
     chosen = {}
-    for qid, paths in by_id.items():
+    for num, paths in by_id.items():
+        qid = question_for(num)
+        if qid is None:
+            continue
         if len(paths) > 1:
-            want = PREFER.get(qid)
+            want = PREFER.get(num)
             match = [p for p in paths if p.name == want]
             if not match:
-                raise SystemExit(f"Q{qid} has {len(paths)} pictures {[p.name for p in paths]}; "
+                raise SystemExit(f"picture {num} has {len(paths)} pictures {[p.name for p in paths]}; "
                                  f"add one to PREFER")
             chosen[qid] = match[0]
         else:

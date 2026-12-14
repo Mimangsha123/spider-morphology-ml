@@ -2,7 +2,7 @@
   "data": "data/processed/spiders.csv",
   "n_specimens": 1721,
   "n_species": 45,
-  "n_numeric_features": 25,
+  "n_numeric_features": 20,
   "n_categorical_features": 30,
   "excluded_columns": [
     "specimen_id (assigned in species order; would leak the label)"
@@ -50,122 +50,122 @@
     {
       "feature_set": "all",
       "model": "KNN",
-      "accuracy_mean": 0.9983,
+      "accuracy_mean": 0.9988,
       "accuracy_std": 0.0026,
-      "balanced_accuracy_mean": 0.9979,
+      "balanced_accuracy_mean": 0.9985,
       "balanced_accuracy_std": 0.0033,
-      "macro_f1_mean": 0.9981,
-      "macro_f1_std": 0.003
+      "macro_f1_mean": 0.9986,
+      "macro_f1_std": 0.0031
     },
     {
       "feature_set": "all",
       "model": "Decision Tree",
-      "accuracy_mean": 0.9924,
-      "accuracy_std": 0.0076,
-      "balanced_accuracy_mean": 0.992,
-      "balanced_accuracy_std": 0.0081,
-      "macro_f1_mean": 0.9918,
-      "macro_f1_std": 0.0084
+      "accuracy_mean": 0.9919,
+      "accuracy_std": 0.0024,
+      "balanced_accuracy_mean": 0.9913,
+      "balanced_accuracy_std": 0.0021,
+      "macro_f1_mean": 0.9911,
+      "macro_f1_std": 0.0024
     },
     {
       "feature_set": "categorical",
       "model": "Logistic Regression",
-      "accuracy_mean": 1.0,
-      "accuracy_std": 0.0,
-      "balanced_accuracy_mean": 1.0,
-      "balanced_accuracy_std": 0.0,
-      "macro_f1_mean": 1.0,
-      "macro_f1_std": 0.0
-    },
-    {
-      "feature_set": "categorical",
-      "model": "Random Forest",
-      "accuracy_mean": 1.0,
-      "accuracy_std": 0.0,
-      "balanced_accuracy_mean": 1.0,
-      "balanced_accuracy_std": 0.0,
-      "macro_f1_mean": 1.0,
-      "macro_f1_std": 0.0
-    },
-    {
-      "feature_set": "categorical",
-      "model": "SVM",
       "accuracy_mean": 0.9994,
       "accuracy_std": 0.0013,
-      "balanced_accuracy_mean": 0.9994,
-      "balanced_accuracy_std": 0.0014,
-      "macro_f1_mean": 0.9993,
-      "macro_f1_std": 0.0015
+      "balanced_accuracy_mean": 0.9996,
+      "balanced_accuracy_std": 0.001,
+      "macro_f1_mean": 0.9996,
+      "macro_f1_std": 0.001
+    },
+    {
+      "feature_set": "categorical",
+      "model": "Random Forest",
+      "accuracy_mean": 0.9988,
+      "accuracy_std": 0.0026,
+      "balanced_accuracy_mean": 0.9989,
+      "balanced_accuracy_std": 0.0024,
+      "macro_f1_mean": 0.9989,
+      "macro_f1_std": 0.0025
+    },
+    {
+      "feature_set": "categorical",
+      "model": "SVM",
+      "accuracy_mean": 0.9988,
+      "accuracy_std": 0.0026,
+      "balanced_accuracy_mean": 0.9989,
+      "balanced_accuracy_std": 0.0024,
+      "macro_f1_mean": 0.9989,
+      "macro_f1_std": 0.0025
     },
     {
       "feature_set": "categorical",
       "model": "KNN",
-      "accuracy_mean": 0.9936,
-      "accuracy_std": 0.0056,
-      "balanced_accuracy_mean": 0.9916,
-      "balanced_accuracy_std": 0.0068,
-      "macro_f1_mean": 0.9921,
-      "macro_f1_std": 0.0067
+      "accuracy_mean": 0.993,
+      "accuracy_std": 0.0053,
+      "balanced_accuracy_mean": 0.991,
+      "balanced_accuracy_std": 0.0065,
+      "macro_f1_mean": 0.9915,
+      "macro_f1_std": 0.0063
     },
     {
       "feature_set": "categorical",
       "model": "Decision Tree",
-      "accuracy_mean": 0.9913,
-      "accuracy_std": 0.0085,
-      "balanced_accuracy_mean": 0.9912,
-      "balanced_accuracy_std": 0.0082,
-      "macro_f1_mean": 0.9913,
-      "macro_f1_std": 0.0079
+      "accuracy_mean": 0.9878,
+      "accuracy_std": 0.0038,
+      "balanced_accuracy_mean": 0.9869,
+      "balanced_accuracy_std": 0.0038,
+      "macro_f1_mean": 0.9878,
+      "macro_f1_std": 0.0036
     },
     {
       "feature_set": "numeric",
       "model": "Random Forest",
       "accuracy_mean": 0.9936,
-      "accuracy_std": 0.0032,
-      "balanced_accuracy_mean": 0.9934,
-      "balanced_accuracy_std": 0.0031,
-      "macro_f1_mean": 0.9934,
-      "macro_f1_std": 0.0031
+      "accuracy_std": 0.0013,
+      "balanced_accuracy_mean": 0.9935,
+      "balanced_accuracy_std": 0.0011,
+      "macro_f1_mean": 0.9935,
+      "macro_f1_std": 0.001
     },
     {
       "feature_set": "numeric",
       "model": "Decision Tree",
-      "accuracy_mean": 0.9791,
-      "accuracy_std": 0.0063,
-      "balanced_accuracy_mean": 0.9773,
-      "balanced_accuracy_std": 0.0071,
-      "macro_f1_mean": 0.9774,
-      "macro_f1_std": 0.007
+      "accuracy_mean": 0.975,
+      "accuracy_std": 0.0127,
+      "balanced_accuracy_mean": 0.9732,
+      "balanced_accuracy_std": 0.0143,
+      "macro_f1_mean": 0.9727,
+      "macro_f1_std": 0.0138
     },
     {
       "feature_set": "numeric",
       "model": "Logistic Regression",
-      "accuracy_mean": 0.9634,
-      "accuracy_std": 0.0115,
-      "balanced_accuracy_mean": 0.9621,
-      "balanced_accuracy_std": 0.0123,
-      "macro_f1_mean": 0.9627,
-      "macro_f1_std": 0.0117
-    },
-    {
-      "feature_set": "numeric",
-      "model": "SVM",
-      "accuracy_mean": 0.9541,
-      "accuracy_std": 0.0052,
-      "balanced_accuracy_mean": 0.9533,
-      "balanced_accuracy_std": 0.0047,
-      "macro_f1_mean": 0.9531,
-      "macro_f1_std": 0.0051
+      "accuracy_mean": 0.9617,
+      "accuracy_std": 0.0083,
+      "balanced_accuracy_mean": 0.9603,
+      "balanced_accuracy_std": 0.0086,
+      "macro_f1_mean": 0.9608,
+      "macro_f1_std": 0.0089
     },
     {
       "feature_set": "numeric",
       "model": "KNN",
-      "accuracy_mean": 0.946,
-      "accuracy_std": 0.0088,
-      "balanced_accuracy_mean": 0.9451,
-      "balanced_accuracy_std": 0.0082,
-      "macro_f1_mean": 0.9452,
-      "macro_f1_std": 0.0097
+      "accuracy_mean": 0.9605,
+      "accuracy_std": 0.0053,
+      "balanced_accuracy_mean": 0.9596,
+      "balanced_accuracy_std": 0.0054,
+      "macro_f1_mean": 0.9595,
+      "macro_f1_std": 0.0062
+    },
+    {
+      "feature_set": "numeric",
+      "model": "SVM",
+      "accuracy_mean": 0.957,
+      "accuracy_std": 0.0063,
+      "balanced_accuracy_mean": 0.9557,
+      "balanced_accuracy_std": 0.0071,
+      "macro_f1_mean": 0.9565,
+      "macro_f1_std": 0.0073
     }
   ],
   "per_species_f1": [
@@ -181,7 +181,7 @@
       "species": "Araneus gemmoides",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 1.0,
+      "Decision Tree": 0.9863,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -189,7 +189,7 @@
       "species": "Argiope argentata",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9412,
+      "Decision Tree": 0.9877,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -237,7 +237,7 @@
       "species": "Episinus sp.",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9831,
+      "Decision Tree": 0.9655,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -245,15 +245,15 @@
       "species": "Evarcha bulbosa",
       "Logistic Regression": 1.0,
       "KNN": 0.9831,
-      "Decision Tree": 1.0,
+      "Decision Tree": 0.9836,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
     {
       "species": "Gasteracantha diadesmia",
       "Logistic Regression": 1.0,
-      "KNN": 0.9903,
-      "Decision Tree": 1.0,
+      "KNN": 1.0,
+      "Decision Tree": 0.9804,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -268,8 +268,8 @@
     {
       "species": "Gasteracantha sp.",
       "Logistic Regression": 1.0,
-      "KNN": 0.9859,
-      "Decision Tree": 1.0,
+      "KNN": 1.0,
+      "Decision Tree": 0.9722,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -277,7 +277,7 @@
       "species": "Gea spinipes",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 1.0,
+      "Decision Tree": 0.9836,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -341,7 +341,7 @@
       "species": "Leucauge celebesiana",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9831,
+      "Decision Tree": 0.9667,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -349,7 +349,7 @@
       "species": "Lycosa erythrognatha",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9882,
+      "Decision Tree": 1.0,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -365,7 +365,7 @@
       "species": "Metacyrba taeniola",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 1.0,
+      "Decision Tree": 0.987,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -397,7 +397,7 @@
       "species": "Myrmarachne sp.",
       "Logistic Regression": 1.0,
       "KNN": 0.9818,
-      "Decision Tree": 0.9286,
+      "Decision Tree": 0.9818,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -405,7 +405,7 @@
       "species": "Neoscona triangula",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9367,
+      "Decision Tree": 0.9487,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -421,7 +421,7 @@
       "species": "Nephilengys malabarensis",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 1.0,
+      "Decision Tree": 0.9859,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -437,7 +437,7 @@
       "species": "Nesticodes rufipes",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 1.0,
+      "Decision Tree": 0.9667,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -453,7 +453,7 @@
       "species": "Pachygnatha degeeri",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9846,
+      "Decision Tree": 1.0,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -461,7 +461,7 @@
       "species": "Parawixia dehaani",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.975,
+      "Decision Tree": 0.9762,
       "Random Forest": 1.0,
       "SVM": 1.0
     },
@@ -517,7 +517,7 @@
       "species": "Thomisus marginifrons",
       "Logistic Regression": 1.0,
       "KNN": 1.0,
-      "Decision Tree": 0.9855,
+      "Decision Tree": 1.0,
       "Random Forest": 1.0,
       "SVM": 1.0
     },

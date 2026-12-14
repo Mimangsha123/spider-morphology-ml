@@ -1,10 +1,9 @@
 """Train and export browser-ready ML models to docs/ml-models.json.
 
-Models are trained on the 45 website-question features (from Sheet1 specimens
-plus Species_Profiles ranges/states) with missing-feature dropout augmentation
+Models are trained on the website-question features (from Sheet1 specimens plus
+Species_Profiles ranges/states of the master sheet) with missing-feature dropout augmentation
 so they remain accurate in the browser even when many questions are skipped.
-Questions come from `data/raw/website_questions_v2.xlsx` via `src/build_key.py`;
-`src/question_mapping.py` translates its option labels onto the data's own states.
+Questions come from `data/raw/website_questions.xlsx` via `src/build_key.py`.
 
 Exported models (100% client-side JS inference, no backend needed):
   - Logistic Regression (masked dot-product + softmax)
@@ -27,8 +26,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 from sklearn.tree import DecisionTreeClassifier
 
-import question_mapping as qmap
-from build_key import QUESTIONS_PATH, QUESTIONS_SHEET
 from prepare_data import RAW_DEFAULT, ROOT
 
 KEY_PATH = ROOT / "docs" / "key-data.json"
@@ -38,8 +35,6 @@ SEED = 42
 
 def build_feature_matrix(key: dict, rng: np.random.Generator):
     """Build (1721 x n_questions) raw matrix aligned with key['questions'] and target y."""
-    w = pd.read_excel(QUESTIONS_PATH, sheet_name=QUESTIONS_SHEET)
-    w["Q#"] = w["Q#"].ffill()
     spec = pd.read_excel(RAW_DEFAULT, sheet_name="Sheet1")
     spec["Species"] = spec["Species"].str.strip()
 
@@ -51,20 +46,14 @@ def build_feature_matrix(key: dict, rng: np.random.Generator):
     cols = []
     for q in key["questions"]:
         qid = q["id"]
-        row = w[w["Q#"] == qid].iloc[0]
-        col_name = qmap.canonical_column(str(row["Data column"]))
+        col_name = q["column"]
         n = len(spec)
         arr = np.full(n, np.nan, dtype=float)
 
         if q["source"] == "Sheet1":
             s = spec[col_name]
             if q["kind"] == "choice":
-                # A data state may be covered by several options; a specimen can only carry
-                # one feature value, so the first option that covers it wins.
-                opt_map: dict[str, int] = {}
-                for i, opt in enumerate(q["options"]):
-                    for state in qmap.option_states(qid, opt):
-                        opt_map.setdefault(state, i)
+                opt_map = {opt: i for i, opt in enumerate(q["options"])}
                 for idx, val in enumerate(s):
                     if pd.notna(val):
                         v = str(val).strip()
