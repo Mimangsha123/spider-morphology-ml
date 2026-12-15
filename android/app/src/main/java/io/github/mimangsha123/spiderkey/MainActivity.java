@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.webkit.WebResourceRequest;
@@ -11,6 +12,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.window.OnBackInvokedDispatcher;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -48,6 +50,14 @@ public class MainActivity extends Activity {
         settings.setGeolocationEnabled(false);
         settings.setSupportMultipleWindows(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setBuiltInZoomControls(true);   // pinch to zoom, for the picture guides
+        settings.setDisplayZoomControls(false);
+
+        // Android 16 no longer sends KEYCODE_BACK to apps that target it; this replaces it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrLeave);
+        }
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -87,10 +97,19 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_BACK && webView.canGoBack()) {
-            webView.goBack();
+        if (keyCode == KeyEvent.KEYCODE_BACK) {   // Android 12 and older
+            goBackOrLeave();
             return true;
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    /** Back closes an open picture guide first; otherwise it leaves the app, keeping the answers. */
+    private void goBackOrLeave() {
+        if (webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            moveTaskToBack(true);
+        }
     }
 }

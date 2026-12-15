@@ -484,14 +484,20 @@ html.noscroll{overflow:hidden}
   function openViewer(id){
     showInViewer(id);
     document.documentElement.classList.add("noscroll");
-    if (!viewer.open) viewer.showModal();
+    if (!viewer.open){
+      // A history entry of its own, so the phone's Back button closes the picture, not the app.
+      history.pushState({viewer: true}, "");
+      viewer.showModal();
+    }
     $("#vclose").focus();
   }
   function stepViewer(d){
     const ids = guideIds(), k = ids.indexOf(viewerId);
     if (k + d >= 0 && k + d < ids.length) showInViewer(ids[k + d]);
   }
+  window.addEventListener("popstate", () => { if (viewer.open) viewer.close(); });
   viewer.addEventListener("close", () => {
+    if (history.state && history.state.viewer) history.back();   // closed by the X, Esc or a tap
     document.documentElement.classList.remove("noscroll");
     const id = viewerId; viewerId = null;
     const el = document.getElementById("q" + id);

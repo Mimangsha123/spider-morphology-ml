@@ -26,7 +26,7 @@ make apk
 ```
 
 That syncs `docs/` into the app's assets and assembles
-`android/app/build/outputs/apk/debug/app-debug.apk` — **1.8 MB**, debug-signed, installable as is.
+`android/app/build/outputs/apk/debug/app-debug.apk` — **12 MB**, debug-signed, installable as is.
 
 | | |
 |---|---|
@@ -58,17 +58,19 @@ Budget about 3 GB for the SDK and a gigabyte for Gradle's caches in `~/.gradle`.
 
 ### Release build
 
-`./gradlew assembleRelease` shrinks and minifies but produces an **unsigned** APK. To sign it,
-create a keystore and point the build at it — keep both out of the repository:
+`./gradlew bundleRelease` builds the `.aab` for Google Play and `./gradlew assembleRelease` the APK
+for sideloading. Both are signed when `android/keystore.properties` exists, and unsigned otherwise:
 
-```bash
-keytool -genkeypair -v -keystore spider-key.jks -alias spiderkey \
-        -keyalg RSA -keysize 2048 -validity 10000
+```
+storeFile=upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
 ```
 
-Then add a `signingConfigs` block to `app/build.gradle.kts` reading the passwords from
-`~/.gradle/gradle.properties` or the environment, never from a committed file. For Google Play,
-build `bundleRelease` (an `.aab`) instead; for sideloading or a lab, the APK is right.
+The keystore and this file are git-ignored. Back them up: Google Play needs the same key for every
+update. Raise `versionCode` in `app/build.gradle.kts` before each upload. The store text and images
+are in [play/](play/LISTING.md).
 
 ## How it loads the page
 
@@ -101,4 +103,4 @@ python src/sync_android_assets.py --check    # non-zero exit if the copy is stal
 | `minSdk 26` | Android 8.0, ~97% of devices; lets the launcher icon be a vector adaptive icon with no bitmap variants |
 | `noCompress "json"` | `ml-models.json` is already minified; compressing it again only costs startup time |
 | `fitsSystemWindows` | Android 15 draws over the status and navigation bars by default |
-| Backups excluded | The only stored state is the "expert questions" toggle |
+| Backups excluded | The only stored state is the current answers and display choices |

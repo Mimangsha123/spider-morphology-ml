@@ -189,7 +189,7 @@ To run locally: `python -m http.server --directory docs`, then open http://local
 `android/` wraps the same `docs/index.html` in a WebView: one Activity, one dependency
 (`androidx.webkit`), **no permissions at all**, and the questions, species data and trained models
 bundled in the APK, so the app is fully offline. `make apk` syncs `docs/` into the app's assets and
-assembles a 1.8 MB debug APK (AGP 9.5.3, Gradle 9.9.3, JDK 17, platform 36, `minSdk 26`). The
+assembles a 12 MB debug APK (AGP 9.5.3, Gradle 9.9.3, JDK 17, platform 36, `minSdk 26`). The
 Android SDK is not shipped here — see [android/README.md](android/README.md) for the toolchain and
 for signing a release build.
 

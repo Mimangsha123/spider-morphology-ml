@@ -8,3 +8,7 @@ local.properties
 
 # The app's web assets are copied from docs/ by `make android-assets`.
 app/src/main/assets/
+
+# Play upload key and its password: back these up, never commit them.
+*.jks
+keystore.properties
