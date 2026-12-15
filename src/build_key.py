@@ -131,7 +131,7 @@ def build() -> dict:
 
     return {
         "title": "Spi Web",
-        "credit": "Morphological data measured by Mimangsa Darshan Chakraborty, Shruti Smita Malik and Guruswami Gurusubramanian",
+        "credit": "Morphological data measured by Mimangsha Darshan Chakraborty, Shruti Smita Malik and Guruswami Gurusubramanian",
         "license": "Data CC BY 4.0",
         "species": species,
         "questions": questions,

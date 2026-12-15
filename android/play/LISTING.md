@@ -33,7 +33,7 @@ Spi Web is an identification key for 45 spider species. Answer questions about t
 
 The key covers only the 45 species in its dataset, and some questions apply only to adult females. It is an aid to identification: confirm important results with a taxonomist. It does not tell you whether a spider is dangerous.
 
-Morphological data measured by Mimangsa Darshan Chakraborty, Shruti Smita Malik and Guruswami Gurusubramanian. Data licensed CC BY 4.0.
+Morphological data measured by Mimangsha Darshan Chakraborty, Shruti Smita Malik and Guruswami Gurusubramanian. Data licensed CC BY 4.0.
 ```
 
 **Release notes (1.0)**
