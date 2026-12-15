@@ -88,7 +88,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:20p
 .hint{color:var(--muted);font-size:.85rem}
 .results{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto;text-align:center}
 .results h2{font-size:1rem;margin:0 0 2px}
-.model-info{color:var(--muted);font-size:.82rem;margin:0 0 8px}
 .status{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .status b{color:var(--ink)}
 ol.list{list-style:none;margin:0;padding:0}
@@ -98,10 +97,7 @@ ol.list{list-style:none;margin:0;padding:0}
 .sprow{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .spname{font-style:italic;font-weight:600}
 .spscore{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;white-space:nowrap}
-.bar{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:3px}
-.bar.low>i{background:var(--muted)}
-.detail{margin:6px 0 4px;padding:0 8px 6px;font-size:.85rem}
+.detail{margin:6px 0 4px;padding:0 8px 6px;font-size:.85rem;text-align:left}
 .detail ul{margin:6px 0 0;padding:0;list-style:none}
 .detail li{display:flex;gap:6px;padding:3px 0;border-top:1px dashed var(--line)}
 .ok{color:var(--accent);font-weight:700}
@@ -366,14 +362,9 @@ html.noscroll{overflow:hidden}
     const ranked = rank();
     const nAns = Object.keys(answers).length;
     const clean = ranked.filter(r => r.bad === 0 && r.n > 0).length;
-    const hasRF = !!(M && M.models && M.models.rf);
     $("#answered").textContent = nAns ? `${nAns} answered` : "";
     if (!nAns){
       $("#status").innerHTML = `No answers yet. All <b>${K.species.length}</b> species are possible.`;
-    } else if (hasRF){
-      const top1 = ranked[0];
-      const hint = nAns < 5 ? ` Answer 5+ questions for more reliable predictions.` : "";
-      $("#status").innerHTML = `<b>${esc(top1.sp)}</b> (${(top1.prob * 100).toFixed(1)}% · ${fmt(top1.s)}/${top1.n} match).${hint}`;
     } else {
       $("#status").innerHTML = clean === 1
         ? `<b>1 species</b> fits every answer.`
@@ -390,8 +381,6 @@ html.noscroll{overflow:hidden}
     const top = matchMedia("(max-width: 860px)").matches ? 3 : 10;
     const shown = showAll ? ranked : ranked.slice(0, top);
     $("#list").innerHTML = shown.map(r => {
-      const isML = r.prob !== null;
-      const pct = isML ? Math.round(100 * r.prob) : (r.n ? Math.round(100 * r.frac) : 0);
       const open = openSp === r.sp;
       let detail = "";
       if (open){
@@ -402,10 +391,9 @@ html.noscroll{overflow:hidden}
           return `<li>${mark}<span>${esc(q.text)}<br><span class="hint">This species: ${esc(stateText(q, r.sp))}</span></span></li>`;
         }).join("")}</ul></div>` : `<div class="detail hint">Answer a question to compare.</div>`;
       }
-      const score = isML ? `${(r.prob * 100).toFixed(1)}% · ${fmt(r.s)}/${r.n}` : (r.n ? `${fmt(r.s)}/${r.n} match` : "");
+      const score = r.n ? `${fmt(r.s)}/${r.n} match` : "";
       return `<li><button type="button" class="sp${open ? " open" : ""}" data-sp="${esc(r.sp)}" aria-expanded="${open}">
         <div class="sprow"><span class="spname">${esc(r.sp)}</span><span class="spscore">${score}</span></div>
-        ${nAns ? `<div class="bar${!isML && r.bad ? " low" : ""}"><i style="width:${pct}%"></i></div>` : ""}
       </button>${detail}</li>`;
     }).join("");
     const mb = $("#moreBtn");
