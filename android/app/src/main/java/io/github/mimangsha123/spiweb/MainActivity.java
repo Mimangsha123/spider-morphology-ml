@@ -1,4 +1,4 @@
-package io.github.mimangsha123.spiderkey;
+package io.github.mimangsha123.spiweb;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;

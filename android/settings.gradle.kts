@@ -12,5 +12,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SpiderKey"
+rootProject.name = "SpiWeb"
 include(":app")

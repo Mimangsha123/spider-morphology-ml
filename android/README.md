@@ -9,7 +9,7 @@ android/
   settings.gradle.kts  build.gradle.kts  gradle.properties
   app/build.gradle.kts
   app/src/main/AndroidManifest.xml
-  app/src/main/java/io/github/mimangsha123/spiderkey/MainActivity.java
+  app/src/main/java/io/github/mimangsha123/spiweb/MainActivity.java
   app/src/main/res/                       layout, theme, strings, adaptive icon
   app/src/main/assets/                    copied from docs/ (git-ignored)
 ```

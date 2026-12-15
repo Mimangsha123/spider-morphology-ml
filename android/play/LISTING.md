@@ -5,8 +5,8 @@ Images are in this folder. Privacy policy: https://mimangsha123.github.io/spider
 
 | Field | Value |
 |---|---|
-| App name | Spi Web: Spider ID Key |
-| Package | `io.github.mimangsha123.spiderkey` |
+| App name | Spi Web |
+| Package | `io.github.mimangsha123.spiweb` |
 | Type, price | App, Free |
 | Category | Education |
 | Ads | No |

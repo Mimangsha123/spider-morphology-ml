@@ -12,11 +12,11 @@ val signing = Properties().apply {
 }
 
 android {
-    namespace = "io.github.mimangsha123.spiderkey"
+    namespace = "io.github.mimangsha123.spiweb"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.mimangsha123.spiderkey"
+        applicationId = "io.github.mimangsha123.spiweb"
         minSdk = 26          // Android 8.0: adaptive launcher icons, no bitmap icons needed
         targetSdk = 36
         versionCode = 1
