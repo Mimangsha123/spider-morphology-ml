@@ -27,7 +27,7 @@ other observers needs an independent test set.
 
 ## Data
 
-*Morphological data measured by Mimangsha Darshan Chakraborty (Mizoram University)* from physically examined specimens.
+*Morphological data measured by Mimangsha Dorshon Chakravarty (Mizoram University)* from physically examined specimens.
 Released under [CC BY 4.0](data/LICENSE) with his agreement. Please credit him when reusing the data.
 
 | File | What it is |
@@ -245,8 +245,8 @@ tests/       pytest unit tests and smoke test
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Please cite the data as collected by Mimangsha Darshan Chakraborty (Mizoram University) and the code as below.
+See [`CITATION.cff`](CITATION.cff). Please cite the data as collected by Mimangsha Dorshon Chakravarty (Mizoram University) and the code as below.
 
 ## License
 
-Code: [MIT](LICENSE). Data in `data/`: [CC BY 4.0](data/LICENSE), credit Mimangsha Darshan Chakraborty.
+Code: [MIT](LICENSE). Data in `data/`: [CC BY 4.0](data/LICENSE), credit Mimangsha Dorshon Chakravarty.

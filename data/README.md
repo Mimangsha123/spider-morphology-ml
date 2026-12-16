@@ -1,6 +1,6 @@
 # Data
 
-Morphological data measured by Mimangsha Darshan Chakraborty (Mizoram University). Licensed CC BY 4.0 (see `LICENSE`).
+Morphological data measured by Mimangsha Dorshon Chakravarty (Mizoram University). Licensed CC BY 4.0 (see `LICENSE`).
 
 ## Master sheet
 
